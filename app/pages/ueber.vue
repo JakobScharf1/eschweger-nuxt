@@ -20,7 +20,7 @@
         <div class="row gx-md-8 gx-xl-12 gy-6 mt-8">
             <div class="col-12 text-center">
                 <p class="text-muted">
-                    Diese Zeitung erscheint derzeit in der BrombeerLand gUG. Dabei handelt es sich um eine gemeinnützige Unternehmergesellschaft (haftungsbeschränkt).
+                    Diese Zeitung erscheint in der BrombeerLand gUG. Dabei handelt es sich um eine gemeinnützige Unternehmergesellschaft (haftungsbeschränkt).
                 </p>
             </div>
         <div class="col-lg-4">
