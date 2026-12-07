@@ -124,37 +124,37 @@ function chooseAbo(aboId) {
 const abos = reactive([
   {
     id: 'pwyw_frei',
-    title: 'Gratis-Abo',
+    title: 'Werra-Abo',
     price: { ganz: '0,00', halb: '0,00' },
-    description: 'Für alle, die DIE ESCHWEGER lesen möchten, aber gerade keinen Beitrag bezahlen können.'
+    description: 'Für alle, die DIE ESCHWEGER lesen möchten, aber gerade kein Abo bezahlen können.'
   },
   {
     id: 'pwyw_12',
-    title: 'Mitmach-Abo',
+    title: 'Wurscht-Abo',
     price: { ganz: '12,00', halb: '6,00' },
     description: 'Ein kleiner Beitrag, der uns hilft und gut in Ihr Budget passt.'
   },
   {
     id: 'pwyw_36',
-    title: 'Basis-Abo',
+    title: 'Diete-Abo',
     price: { ganz: '36,00', halb: '18,00' },
     description: 'Sie bekommen DIE ESCHWEGER nach Hause und tragen zur Finanzierung bei.'
   },
   {
     id: 'pwyw_48',
-    title: 'Standard-Abo',
+    title: 'Eschewey-Abo',
     price: { ganz: '48,00', halb: '24,00' },
     description: 'Unser reguläres Abo für alle, die DIE ESCHWEGER regelmäßig lesen und unsere Arbeit unterstützen möchten.'
   },
   {
     id: 'pwyw_60',
-    title: 'Unterstützer-Abo',
+    title: 'Leuchtturm-Abo',
     price: { ganz: '60,00', halb: '30,00' },
     description: 'Sie geben etwas mehr und schaffen damit zusätzlichen Spielraum für unsere Arbeit.'
   },
   {
     id: 'pwyw_120',
-    title: 'Förder-Abo',
+    title: 'Landgrafen-Abo',
     price: { ganz: '120,00', halb: '60,00' },
     description: 'Sie unterstützen DIE ESCHWEGER besonders großzügig und helfen, auch Abos mit kleinen Beiträgen zu ermöglichen.'
   },
