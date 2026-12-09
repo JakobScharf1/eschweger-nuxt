@@ -143,7 +143,18 @@
           <Swiper
             :space-between="5"
             :pagination="{ el: '.spb1', clickable: true }"
-            :modules="[Pagination]"
+            :modules="[Pagination, Autoplay]"
+            :autoplay="
+              teamMembers.length > 3
+                ? {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true,
+                  }
+                : false
+            "
+            :rewind="teamMembers.length > 3"
+            :speed="600"
             :grab-cursor="true"
             :breakpoints="{
               500: { slidesPerView: 1 },
@@ -188,7 +199,7 @@
 
 <script setup>
 import { Swiper, SwiperSlide } from 'swiper/vue';
-import { Pagination } from 'swiper/modules';
+import { Autoplay, Pagination } from 'swiper/modules';
 import { ref } from 'vue';
 import 'swiper/css';
 import 'swiper/css/pagination';
@@ -203,8 +214,14 @@ const teamMembers = ref([
     {
         avatarSrc: "/assets/img/eschweger/ueber/team2.png",
         name: "Johanna Grüning",
-        position: "Ehrenamtliche Chefredakteurin",
+        position: "Ehrenamtliche Redakteurin",
         description: ""
+    },
+    {
+      avatarSrc: "/assets/img/eschweger/ueber/team4.jpg",
+      name: "Marietta Haltmayer-Stückrath",
+      position: "Projektmanagement",
+      description: ""
     },
     {
         avatarSrc: "/assets/img/eschweger/ueber/team3.jpeg",
