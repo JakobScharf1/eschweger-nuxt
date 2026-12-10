@@ -7,8 +7,8 @@ export function useMetaStore() {
     facebook: 'https://www.facebook.com/people/Die-Eschweger/61592634340997',
     instagram: 'https://instagram.com/dieeschweger',
     favicon: '/favicon.ico',
-    strasse: 'Unter den Weiden 5',
-    ort: '37281 Wanfried',
+    strasse: 'Marktstraße 29',
+    ort: '37269 Eschwege',
     email: 'info@brombeerland.de',
     tel: '05651 333 69 09',
   }))
