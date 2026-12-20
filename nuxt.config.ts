@@ -140,6 +140,7 @@ export default defineNuxtConfig({
       crawlLinks: true,
       routes: [
         '/',
+        '/newsletter',
         '/sitemap.xml',
         '/abo',
         '/anzeigen',

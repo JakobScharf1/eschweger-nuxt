@@ -38,4 +38,6 @@ const popup = ref(null)
 function openPopup() {
     popup.value.openPopup()
 }
+
+defineExpose({ openPopup })
 </script>

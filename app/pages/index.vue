@@ -27,14 +27,42 @@
     </section>
 
     <section class="wrapper bg-light">
-        <NewsletterBanner />
+        <NewsletterBanner ref="newsletterBanner" />
     </section>
 </template>
 
 <script setup>
+import { nextTick, onMounted, ref, watch } from "vue";
 import Hero from "@/components/Hero.vue";
 import Intro from "@/components/Intro.vue";
 import NewsletterBanner from "@/components/NewsletterBanner.vue";
 import PageKacheln from "@/components/PageKacheln.vue";
 import Aktuelles from "~/components/Aktuelles.vue";
+
+definePageMeta({
+    alias: ["/newsletter"],
+});
+
+const route = useRoute();
+const newsletterBanner = ref(null);
+
+function openNewsletterPopup() {
+    newsletterBanner.value?.openPopup();
+}
+
+onMounted(() => {
+    if (route.path === "/newsletter") {
+        openNewsletterPopup();
+    }
+});
+
+watch(
+    () => route.path,
+    async (path) => {
+        if (path === "/newsletter") {
+            await nextTick();
+            openNewsletterPopup();
+        }
+    },
+);
 </script>
