@@ -39,10 +39,6 @@ import NewsletterBanner from "@/components/NewsletterBanner.vue";
 import PageKacheln from "@/components/PageKacheln.vue";
 import Aktuelles from "~/components/Aktuelles.vue";
 
-definePageMeta({
-    alias: ["/newsletter"],
-});
-
 const route = useRoute();
 const newsletterBanner = ref(null);
 
