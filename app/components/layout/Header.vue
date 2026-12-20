@@ -29,7 +29,7 @@
             <ul class="navbar-nav flex-row align-items-center ms-auto">
               <li class="nav-item">
                 <nav
-                  class="nav social social-muted justify-content-end text-end"
+                  class="nav social social-muted justify-content-end text-end desktop-only"
                 >
                   <HeaderSocials />
                 </nav>
@@ -261,11 +261,14 @@ onBeforeUnmount(() => {
 }
 
 .mobile-only {
-  display: none;
+  display: none !important;
 }
 @media (max-width: 991px) {
   .mobile-only {
     display: block !important;
+  }
+  .desktop-only {
+    display: none !important;
   }
 }
 
