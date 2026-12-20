@@ -138,10 +138,9 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      ignore: [(path) => path === '/newsletter'],
       routes: [
         '/',
-        '/newsletter/',
+        '/newsletter',
         '/sitemap.xml',
         '/abo',
         '/anzeigen',

@@ -47,7 +47,7 @@ function openNewsletterPopup() {
 }
 
 onMounted(() => {
-    if (route.path.replace(/\/+$/, "") === "/newsletter") {
+    if (route.path === "/newsletter") {
         openNewsletterPopup();
     }
 });
@@ -55,7 +55,7 @@ onMounted(() => {
 watch(
     () => route.path,
     async (path) => {
-        if (path.replace(/\/+$/, "") === "/newsletter") {
+        if (path === "/newsletter") {
             await nextTick();
             openNewsletterPopup();
         }
