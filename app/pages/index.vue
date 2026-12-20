@@ -46,6 +46,8 @@ function openNewsletterPopup() {
     newsletterBanner.value?.openPopup();
 }
 
+definePageMeta({ alias: ['/newsletter'] })
+
 onMounted(() => {
     if (route.path === "/newsletter") {
         openNewsletterPopup();
