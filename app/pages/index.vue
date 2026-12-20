@@ -49,7 +49,7 @@ function openNewsletterPopup() {
 definePageMeta({ alias: ['/newsletter'] })
 
 onMounted(() => {
-    if (path.replace(/\/+$/, "") === "/newsletter") {
+    if (route.path.replace(/\/+$/, "") === "/newsletter") {
         openNewsletterPopup();
     }
 });
