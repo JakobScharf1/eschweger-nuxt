@@ -25,7 +25,8 @@
           <h2 class="display-4 mb-3">Aktuelle Online-Gewinnspiele</h2>
 
             <template v-if="gewinnspiele.length > 0">
-              <div v-for="item in gewinnspiele">
+              <div v-for="(item, index) in gewinnspiele">
+                <small>{{ item.start_am }} - {{ item.einsendeschluss }}</small>
                 <h3>{{ item.ausgabe_bezeichnung }}</h3>
                 <!-- <div class="accordion-wrapper mt-4" id="accordionSimpleExample">
                   <div class="card plain accordion-item">
@@ -57,11 +58,9 @@
                     </div>
                   </div>
                 </div> -->
-                <p class="mb-6">
+                <p :class="{ 'mb-3': gewinnspiele.length - 1 != index}">
                   <strong>Gewinnspielfrage:</strong> {{ item.loesungsfrage }}
                 </p>
-                <h5>Verfügbar ab: {{ item.start_am }}</h5>
-                <h4>Einsendeschluss: {{ item.einsendeschluss }}</h4>
               </div>
             </template>
 

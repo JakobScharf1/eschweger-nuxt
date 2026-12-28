@@ -150,14 +150,16 @@
               <textarea
                 :id="`loesung-${gewinnspiel.id}`"
                 class="form-control"
-                :class="{ 'is-invalid': errors.loesungen[gewinnspiel.id] && (showErrors || touched.loesungen[gewinnspiel.id]) }"
+                :class="{ 'is-invalid': errors.loesung && showErrors && !String(form.loesungen[gewinnspiel.id] ?? '').trim() }"
                 placeholder="Lösung"
                 v-model="form.loesungen[gewinnspiel.id]"
                 @blur="touched.loesungen[gewinnspiel.id] = true"
               ></textarea>
-              <label :for="`loesung-${gewinnspiel.id}`">Lösung für {{ gewinnspiel.ausgabe_bezeichnung }} *</label>
-              <div v-if="errors.loesungen[gewinnspiel.id] && (showErrors || touched.loesungen[gewinnspiel.id])" class="invalid-feedback">{{ errors.loesungen[gewinnspiel.id] }}</div>
+              <label :for="`loesung-${gewinnspiel.id}`">Lösung für {{ gewinnspiel.loesungsfrage }}</label>
             </div>
+          </div>
+          <div v-if="errors.loesung && showErrors" class="col-12">
+            <div class="invalid-feedback">{{ errors.loesung }}</div>
           </div>
         </template>
         <div v-else class="col-12">
@@ -270,10 +272,11 @@ const {
     }
 
     if (props.gewinnspiele.length > 0) {
-      for (const gewinnspiel of props.gewinnspiele) {
-        if (!String(form.loesungen[gewinnspiel.id] ?? '').trim()) {
-          errors.loesungen[gewinnspiel.id] = 'Bitte Lösung angeben.'
-        }
+      const hasLoesung = props.gewinnspiele.some((gewinnspiel) =>
+        String(form.loesungen[gewinnspiel.id] ?? '').trim()
+      )
+      if (!hasLoesung) {
+        errors.loesung = 'Bitte mindestens eine Lösung angeben.'
       }
     } else if (!String(form.loesung ?? '').trim()) {
       errors.loesung = 'Bitte Lösung angeben.'
@@ -286,7 +289,7 @@ const {
         ? props.gewinnspiele.map((gewinnspiel) => ({
             gewinnspiel_id: gewinnspiel.id,
             antwort: form.loesungen[gewinnspiel.id],
-          }))
+          })).filter((einsendung) => String(einsendung.antwort ?? '').trim())
         : [{ gewinnspiel_id: 2, antwort: form.loesung }]
     )
   },
