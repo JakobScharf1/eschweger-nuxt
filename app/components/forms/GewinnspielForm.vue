@@ -213,7 +213,6 @@ Datenschutz: Die erfassten Adressen werden bei uns gespeichert und nicht an Drit
 import { sendLoesung } from '@/services/GewinnspielService'
 import { ref } from 'vue'
 import { useAnzeigeForm } from '@/composables/useFormHandling.js'
-import { tryRequireModule } from 'nuxt/kit'
 
 const honeypot = ref("")
 const startTime = Date.now()
