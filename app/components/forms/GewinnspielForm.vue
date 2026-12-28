@@ -144,7 +144,23 @@
           </div>
         </div>
 
-        <div class="col-12">
+        <template v-if="props.gewinnspiele.length > 0">
+          <div v-for="gewinnspiel in props.gewinnspiele" :key="gewinnspiel.id" class="col-12">
+            <div class="form-floating mb-4">
+              <textarea
+                :id="`loesung-${gewinnspiel.id}`"
+                class="form-control"
+                :class="{ 'is-invalid': errors.loesungen[gewinnspiel.id] && (showErrors || touched.loesungen[gewinnspiel.id]) }"
+                placeholder="Lösung"
+                v-model="form.loesungen[gewinnspiel.id]"
+                @blur="touched.loesungen[gewinnspiel.id] = true"
+              ></textarea>
+              <label :for="`loesung-${gewinnspiel.id}`">Lösung für {{ gewinnspiel.ausgabe_bezeichnung }} *</label>
+              <div v-if="errors.loesungen[gewinnspiel.id] && (showErrors || touched.loesungen[gewinnspiel.id])" class="invalid-feedback">{{ errors.loesungen[gewinnspiel.id] }}</div>
+            </div>
+          </div>
+        </template>
+        <div v-else class="col-12">
           <div class="form-floating mb-4">
             <textarea
               name="loesung"
@@ -197,9 +213,18 @@ Datenschutz: Die erfassten Adressen werden bei uns gespeichert und nicht an Drit
 import { sendLoesung } from '@/services/GewinnspielService'
 import { ref } from 'vue'
 import { useAnzeigeForm } from '@/composables/useFormHandling.js'
+import { tryRequireModule } from 'nuxt/kit'
 
 const honeypot = ref("")
 const startTime = Date.now()
+
+const props = defineProps({
+  gewinnspiele: {
+    type: Array,
+    required: true,
+    default: () => []
+  }
+})
 
 const {
   form,
@@ -223,6 +248,7 @@ const {
     plz: '',
     ort: '',
     loesung: '',
+    loesungen: {},
   },
   honeypot,
   startTime,
@@ -234,15 +260,35 @@ const {
     hausnr: 'Bitte Hausnummer angeben.',
     plz: 'Bitte PLZ angeben.',
     ort: 'Bitte Ort angeben.',
-    loesung: 'Bitte Lösung angeben.',
   },
   emailFields: {
     email: 'Bitte geben Sie eine gültige Email an.',
   },
+  validateForm: ({ form, errors }) => {
+    errors.loesung = ''
+    for (const id of Object.keys(errors.loesungen)) {
+      errors.loesungen[id] = ''
+    }
+
+    if (props.gewinnspiele.length > 0) {
+      for (const gewinnspiel of props.gewinnspiele) {
+        if (!String(form.loesungen[gewinnspiel.id] ?? '').trim()) {
+          errors.loesungen[gewinnspiel.id] = 'Bitte Lösung angeben.'
+        }
+      }
+    } else if (!String(form.loesung ?? '').trim()) {
+      errors.loesung = 'Bitte Lösung angeben.'
+    }
+  },
   onSubmit: async ({ form }) => {
     await sendLoesung(
       { anrede: null, titel: null, vorname: form.vorname, name: form.nachname, strasse: form.strasse, nr: form.hausnr, zusatz: null, plz: form.plz, ort: form.ort, land: "DE", email: form.email, telefon: form.telefon },
-      [ { gewinnspiel_id: 2, antwort: form.loesung } ]
+      props.gewinnspiele.length > 0
+        ? props.gewinnspiele.map((gewinnspiel) => ({
+            gewinnspiel_id: gewinnspiel.id,
+            antwort: form.loesungen[gewinnspiel.id],
+          }))
+        : [{ gewinnspiel_id: 2, antwort: form.loesung }]
     )
   },
   onError: (error) => console.error(error),
