@@ -24,43 +24,46 @@
           />
           <h2 class="display-4 mb-3">Aktuelle Online-Gewinnspiele</h2>
 
-            <template v-if="gewinnspiele.length > 0">
+            <template v-if="gewinnspiele.length > 0 && gewinnspiele.some(item => item.laufend === true)">
               <div v-for="(item, index) in gewinnspiele">
-                <small>{{ item.start_am }} - {{ item.einsendeschluss }}</small>
-                <h3>{{ item.ausgabe_bezeichnung }}</h3>
-                <!-- <div class="accordion-wrapper mt-4" id="accordionSimpleExample">
-                  <div class="card plain accordion-item">
-                    <div class="card-header" id="headingSimpleOne">
-                      <button
-                        data-bs-toggle="collapse"
-                        data-bs-target="#collapseSimpleOne"
-                        aria-expanded="true"
-                        aria-controls="collapseSimpleOne"
+                <template v-if="item.laufend === true">
+                  <small>{{ item.start_am }} - {{ item.einsendeschluss }}</small>
+                  <h3>{{ item.ausgabe_bezeichnung }}</h3>
+                  <!-- <div class="accordion-wrapper mt-4" id="accordionSimpleExample">
+                    <div class="card plain accordion-item">
+                      <div class="card-header" id="headingSimpleOne">
+                        <button
+                          data-bs-toggle="collapse"
+                          data-bs-target="#collapseSimpleOne"
+                          aria-expanded="true"
+                          aria-controls="collapseSimpleOne"
+                        >
+                          Technische Daten & Ausstattung
+                        </button>
+                      </div>
+                      <div
+                        id="collapseSimpleOne"
+                        class="collapse show"
+                        aria-labelledby="headingSimpleOne"
+                        data-bs-parent="#accordionSimpleExample"
                       >
-                        Technische Daten & Ausstattung
-                      </button>
-                    </div>
-                    <div
-                      id="collapseSimpleOne"
-                      class="collapse show"
-                      aria-labelledby="headingSimpleOne"
-                      data-bs-parent="#accordionSimpleExample"
-                    >
-                      <div class="card-body">
-                        <ul>
-                              <li>Gewicht: ca. 120-180g (leicht und faltbar)</li>
-                              <li>Kamera: Starre 720p- oder 1080p-Kamera</li>
-                              <li>Flugzeit: ca. 7 bis 13 Minuten pro Akku</li>
-                              <li>Steuerung: 2,4-GHz-Fernsteuerung und Live-Bild-Übertragung (FPV) über Smartphone-Apps (z.B. RC FPV, KY UFO oder HF UFO)</li>
-                              <li>Besonderheiten: Eignet sich für 360-Grad-Flips, Headless-Modus und automatischer Start/Landung</li>
-                          </ul>
+                        <div class="card-body">
+                          <ul>
+                                <li>Gewicht: ca. 120-180g (leicht und faltbar)</li>
+                                <li>Kamera: Starre 720p- oder 1080p-Kamera</li>
+                                <li>Flugzeit: ca. 7 bis 13 Minuten pro Akku</li>
+                                <li>Steuerung: 2,4-GHz-Fernsteuerung und Live-Bild-Übertragung (FPV) über Smartphone-Apps (z.B. RC FPV, KY UFO oder HF UFO)</li>
+                                <li>Besonderheiten: Eignet sich für 360-Grad-Flips, Headless-Modus und automatischer Start/Landung</li>
+                            </ul>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div> -->
-                <p :class="{ 'mb-3': gewinnspiele.length - 1 != index}">
-                  <strong>Gewinnspielfrage:</strong> {{ item.loesungsfrage }}
-                </p>
+                  </div> -->
+                  <p :class="{ 'mb-5': gewinnspiele.length - 1 != index}">
+                    <strong>Gewinnspielfrage:</strong> {{ item.loesungsfrage }}<br/>
+                    <strong>Stichwort: </strong> {{ item.stichwort }}
+                  </p>
+                </template>
               </div>
             </template>
 
@@ -103,7 +106,10 @@ onMounted(async () => {
       gewinnspiele.value = res.gewinnspiele
       gewinnspiele.value.forEach(item => {
         const [y, m, d] = item.einsendeschluss.split("-")
-        item.einsendeschluss = `${d}.${m}.${d}`
+        item.einsendeschluss = `${d}.${m}.${y}`
+
+        const [y1, m2, d2] = item.start_am.split("-")
+        item.start_am = `${d2}.${m2}.${y2}`
       })
     }
   } catch (error) {

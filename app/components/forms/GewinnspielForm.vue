@@ -155,7 +155,7 @@
                 v-model="form.loesungen[gewinnspiel.id]"
                 @blur="touched.loesungen[gewinnspiel.id] = true"
               ></textarea>
-              <label :for="`loesung-${gewinnspiel.id}`">Lösung für {{ gewinnspiel.loesungsfrage }}</label>
+              <label :for="`loesung-${gewinnspiel.id}`">Lösung für {{ gewinnspiel.stichwort }}</label>
             </div>
           </div>
           <div v-if="errors.loesung && showErrors" class="col-12">
@@ -194,6 +194,11 @@
           </button>
         </div>
 
+        <div class="messages">
+          <div v-if="successMessage" class="alert alert-success">{{ successMessage }}</div>
+          <div v-if="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+        </div>
+
         <div class="col-12">
             <small>
                 <strong>Teilnahmebedingungen</strong><br/>
@@ -203,11 +208,6 @@ Datenschutz: Die erfassten Adressen werden bei uns gespeichert und nicht an Drit
         </div>
       </div>
     </form>
-
-    <div class="messages">
-      <div v-if="successMessage" class="alert alert-success">{{ successMessage }}</div>
-      <div v-if="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
-    </div>
   </div>
 </template>
 
