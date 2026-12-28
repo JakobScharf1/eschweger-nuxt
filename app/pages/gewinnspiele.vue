@@ -13,7 +13,7 @@
   </section>
 
   <section class="wrapper bg-light angled upper-end lower-end">
-    <div class="container pt-15 pt-md-17 pb-8 pb-md-12">
+    <div class="container pt-15 pt-md-17">
       <div class="row gx-lg-8 gx-xl-12 gy-10 align-items-center">
         <!--/column -->
         <div class="col-12">
